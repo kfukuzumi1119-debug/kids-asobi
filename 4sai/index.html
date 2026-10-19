@@ -20,7 +20,7 @@
 <script>window.AGE_FIXED=4;window.AGE_LINKS={home:"https://kfukuzumi1119-debug.github.io/kids-asobi/",2:"https://kfukuzumi1119-debug.github.io/kids-asobi/2sai/",3:"https://kfukuzumi1119-debug.github.io/kids-asobi/3sai/",4:"https://kfukuzumi1119-debug.github.io/kids-asobi/4sai/"};</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yusei+Magic&family=Klee+One:wght@600&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <style>
 /* レイアウト: ホームは大きなタイルのグリッド。各ページは「もどる」ヘッダー → モード切替 → 指で押しやすい大きな遊び場 */
 :root{
@@ -30,7 +30,7 @@
   --c-norimono:#1F7AA3; --c-tabemono:#A0582A; --c-kage:#3E4A66; --c-kuraberu:#8A6E00; --c-karada:#C4503A; --c-pair:#16857B; --c-oekaki:#9A3FB0;
   --c-naraberu:#C25D78; --c-nazoru:#3D7A5A; --c-sandankai:#7A6545; --c-otoawase:#A8701F; --c-seikatsu:#3F7598;
   --shadow:0 5px 0 rgba(30,41,64,.13);
-  --display:"Mochiy Pop One","Zen Maru Gothic","Hiragino Maru Gothic ProN","Meiryo",sans-serif;
+  --display:"Yusei Magic","Zen Maru Gothic","Hiragino Maru Gothic ProN","Meiryo",sans-serif;
   --body:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Meiryo",sans-serif;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
@@ -228,6 +228,60 @@ canvas.trace{display:block;border-radius:20px;touch-action:none;box-shadow:var(-
 .cyl.open{border-color:var(--pc)}
 .cyl.done{border-color:transparent}
 .deco{display:none}
+
+/* ---------- みためを つくりなおし（2026-10）: クレヨンで かいた えほんの せかい ----------
+   レイアウト: うえに なみの ふちの おびヘッダー → てがきの わくの タイル → したに サイトの フッター */
+:root{
+  --band:#F6C445; --bandInk:#2A2112; --foot:#2B3352; --footInk:#E6EAF4;
+  --hand:255px 18px 225px 18px / 18px 225px 18px 255px;   /* てがきの ゆがんだ かど */
+  --edge:color-mix(in srgb, var(--ink) 55%, transparent);
+  --kana:"Klee One","Zen Maru Gothic","Hiragino Maru Gothic ProN",serif;
+  --shadow:none;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --band:#B88A16; --bandInk:#1A140A; --foot:#0E1322; } }
+:root[data-theme="dark"]{ --band:#B88A16; --bandInk:#1A140A; --foot:#0E1322; }
+:root[data-mode="dino"]{--band:#4E9A5B;--bandInk:#fff}
+:root[data-mode="princess"]{--band:#E48AB3;--bandInk:#fff}
+:root[data-mode="monte"]{--band:#C9B58F;--bandInk:#2A2112}
+body{overflow-x:clip;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .3 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* おびヘッダー（ページの なかでは その あそびの いろに なる） */
+.app>.top{margin-inline:calc(50% - 50vw);margin-top:-16px;padding:14px max(16px,calc(50vw - 474px)) 18px;background:var(--pc,var(--band));color:var(--bandInk);position:relative;gap:10px 12px}
+.app[style*="--pc"]>.top{color:#fff}
+.app>.top::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:13px;background:radial-gradient(circle at 13px 0,var(--pc,var(--band)) 12px,transparent 13px) 0 0/26px 13px repeat-x}
+.top h1{color:inherit!important;letter-spacing:.04em}
+.logo{font-size:clamp(30px,7.4vw,46px)!important;line-height:1.1}
+.logo span{display:inline-block;transform:rotate(var(--r));text-shadow:2px 2px 0 #fff,-2px 2px 0 #fff,2px -2px 0 #fff,-2px -2px 0 #fff,0 3px 0 #fff,0 6px 0 rgba(0,0,0,.18)}
+/* ボタンは てがきの わく。かげは つけない */
+.pill,.back,.mode,.chip,.mbtn,.next,.again,.stampbtn{border-radius:var(--hand)!important;box-shadow:none!important}
+.top .pill,.top .back{background:var(--paper);color:var(--ink);border:2.5px solid rgba(0,0,0,.6)}
+.top .agepill{background:var(--paper);color:var(--ink);border-color:rgba(0,0,0,.6)}
+.mode{border:2.5px solid var(--edge)}
+.mode[aria-pressed="true"]{border-color:var(--pc)}
+.next{border:2.5px solid rgba(0,0,0,.35)}
+.mascot{border:2.5px solid rgba(0,0,0,.55);box-shadow:none}
+/* タイル: すこし かたむけて、てがきの ふちどり */
+.tiles{gap:18px}
+.tile{border-radius:var(--hand);border:3px solid rgba(0,0,0,.5);box-shadow:none;transform:rotate(-1.2deg);transition:transform .15s}
+.tile:nth-child(2n){transform:rotate(1.1deg)}
+.tile:nth-child(3n){transform:rotate(-.4deg)}
+.tile:hover{transform:rotate(0) scale(1.03)}
+.tile:active{transform:scale(.97);box-shadow:none}
+.tile b{font-size:clamp(20px,5.2vw,27px);letter-spacing:.04em;white-space:nowrap;text-shadow:0 2px 0 rgba(0,0,0,.2)}
+.age{border-radius:var(--hand);border:3px solid rgba(0,0,0,.45);box-shadow:none}
+.age:active{transform:scale(.98);box-shadow:none}
+/* はこ（カード・クイズ・きろく など）も てがきの わく */
+.card,.choice,.prompt,.tray,.show,.lyrics,.body-wrap,.recbox,.stats div,.modesel,.seq-tray,.solo,.kage,.pc,.cyl,.canvas-wrap,canvas.trace,.gojuon button,.thing{border-radius:var(--hand)!important;box-shadow:none!important}
+.card,.choice,.prompt,.show,.lyrics,.body-wrap,.recbox,.stats div,.modesel,.seq-tray,.solo,.tray,.canvas-wrap{border:2.5px solid var(--edge)}
+.choice.right{border-color:var(--good)}
+/* ひらがなは きょうかしょの かたちに ちかい もじで */
+.show .kana,.gojuon button,.choice .kana,.gojuon.rec span,.key{font-family:var(--kana)!important;font-weight:600}
+/* おうちの方へ → サイトの フッター */
+.app>.note{margin-inline:calc(50% - 50vw);margin-bottom:-48px;margin-top:22px;border:none;border-radius:0;background:var(--foot);color:var(--footInk);padding:30px max(16px,calc(50vw - 474px)) 36px;font-size:14px;line-height:1.85;position:relative}
+.app>.note::before{content:"";position:absolute;left:0;right:0;top:-12px;height:13px;background:radial-gradient(circle at 13px 13px,var(--foot) 12px,transparent 13px) 0 0/26px 13px repeat-x}
+.app>.note::after{content:"© 2026 あそんでまなぼ　｜　2〜4歳の知育あそび　｜　記録はこの端末にだけ保存されます";display:block;margin-top:20px;padding-top:14px;border-top:1px solid rgba(255,255,255,.18);font-size:12px;opacity:.7}
+.app>.note b{color:#fff}
+.app>.note a{color:#FFD86B!important}
+.app>.note .chip{background:transparent;color:var(--footInk);border-color:rgba(255,255,255,.5)}
 :root[data-mode="dino"] .deco-dino,:root[data-mode="princess"] .deco-princess{display:inline}
 
 /* きろく */
@@ -598,18 +652,18 @@ const ICON = {
 const TILE_PIC = {
   naraberu: '<svg viewBox="0 0 100 100"><rect x="18" y="72" width="64" height="18" rx="2" fill="#FBD3DE"/><rect x="26" y="56" width="48" height="16" rx="2" fill="#FCDDE6"/><rect x="33" y="42" width="34" height="14" rx="2" fill="#FDE7EE"/><rect x="40" y="30" width="20" height="12" rx="2" fill="#FEF0F4"/><rect x="45" y="21" width="10" height="9" rx="1.5" fill="#fff"/></svg>',
   nazoru: '<svg viewBox="0 0 100 100"><rect x="14" y="10" width="72" height="80" rx="8" fill="#F3C9D4"/><text x="50" y="72" text-anchor="middle" font-family="Zen Maru Gothic, sans-serif" font-weight="900" font-size="58" fill="#9C8F7D">あ</text><circle cx="66" cy="62" r="7" fill="#fff" opacity=".9"/></svg>',
-  sandankai: '<svg viewBox="0 0 100 100"><rect x="8" y="28" width="26" height="36" rx="5" fill="#fff"/><rect x="37" y="28" width="26" height="36" rx="5" fill="#fff" opacity=".85"/><rect x="66" y="28" width="26" height="36" rx="5" fill="#fff" opacity=".7"/><g font-family="Mochiy Pop One, sans-serif" font-size="20" fill="#7A6545" text-anchor="middle"><text x="21" y="53">1</text><text x="50" y="53">2</text><text x="79" y="53">3</text></g><path d="M14 80h72" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 8"/></svg>',
+  sandankai: '<svg viewBox="0 0 100 100"><rect x="8" y="28" width="26" height="36" rx="5" fill="#fff"/><rect x="37" y="28" width="26" height="36" rx="5" fill="#fff" opacity=".85"/><rect x="66" y="28" width="26" height="36" rx="5" fill="#fff" opacity=".7"/><g font-family="Yusei Magic, sans-serif" font-size="20" fill="#7A6545" text-anchor="middle"><text x="21" y="53">1</text><text x="50" y="53">2</text><text x="79" y="53">3</text></g><path d="M14 80h72" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 8"/></svg>',
   otoawase: '<svg viewBox="0 0 100 100"><g><ellipse cx="32" cy="30" rx="15" ry="5" fill="#F3DDB9"/><path d="M17 30v40c0 4 7 7 15 7s15-3 15-7V30c0 4-7 6-15 6s-15-2-15-6Z" fill="#fff"/></g><g><ellipse cx="68" cy="30" rx="15" ry="5" fill="#F3DDB9"/><path d="M53 30v40c0 4 7 7 15 7s15-3 15-7V30c0 4-7 6-15 6s-15-2-15-6Z" fill="#fff"/></g><path d="M44 14q6-6 12 0M40 8q10-10 20 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
   seikatsu: '<svg viewBox="0 0 100 100"><circle cx="34" cy="34" r="12" fill="#fff" opacity=".8"/><circle cx="58" cy="26" r="8" fill="#fff" opacity=".6"/><circle cx="70" cy="44" r="6" fill="#fff" opacity=".5"/><path d="M22 84c0-18 10-30 28-30s28 12 28 30Z" fill="#fff"/><rect x="40" y="58" width="20" height="10" rx="5" fill="#9CC6E4"/></svg>',
   iro: '<svg viewBox="0 0 100 100"><circle cx="38" cy="38" r="26" fill="#FFD43B"/><circle cx="62" cy="38" r="26" fill="#74C0FC" opacity=".9"/><circle cx="50" cy="62" r="26" fill="#fff" opacity=".85"/></svg>',
-  kazu: '<svg viewBox="0 0 100 100"><text x="50" y="66" text-anchor="middle" font-family="Mochiy Pop One, sans-serif" font-size="44" fill="#fff">123</text><circle cx="22" cy="84" r="6" fill="#FFE8A3"/><circle cx="40" cy="84" r="6" fill="#FFE8A3"/><circle cx="58" cy="84" r="6" fill="#FFE8A3"/><circle cx="76" cy="84" r="6" fill="#FFE8A3" opacity=".5"/></svg>',
+  kazu: '<svg viewBox="0 0 100 100"><text x="50" y="66" text-anchor="middle" font-family="Yusei Magic, sans-serif" font-size="44" fill="#fff">123</text><circle cx="22" cy="84" r="6" fill="#FFE8A3"/><circle cx="40" cy="84" r="6" fill="#FFE8A3"/><circle cx="58" cy="84" r="6" fill="#FFE8A3"/><circle cx="76" cy="84" r="6" fill="#FFE8A3" opacity=".5"/></svg>',
   doubutsu: '<svg viewBox="0 0 100 100"><circle cx="26" cy="28" r="13" fill="#FFE3C2"/><circle cx="74" cy="28" r="13" fill="#FFE3C2"/><circle cx="50" cy="56" r="34" fill="#FFE3C2"/><circle cx="38" cy="50" r="5" fill="#3B2A20"/><circle cx="62" cy="50" r="5" fill="#3B2A20"/><ellipse cx="50" cy="66" rx="12" ry="9" fill="#fff"/><circle cx="50" cy="63" r="4" fill="#3B2A20"/></svg>',
   katachi: '<svg viewBox="0 0 100 100"><circle cx="28" cy="30" r="18" fill="#FFD43B"/><polygon points="72,10 92,46 52,46" fill="#fff"/><rect x="14" y="58" width="32" height="32" rx="3" fill="#FFA8A8"/><polygon points="72,56 90,74 72,92 54,74" fill="#B2F2BB"/></svg>',
-  hiragana: '<svg viewBox="0 0 100 100"><rect x="10" y="10" width="80" height="80" rx="18" fill="#fff"/><text x="50" y="72" text-anchor="middle" font-family="Mochiy Pop One, sans-serif" font-size="56" fill="#7A4FC4">あ</text></svg>',
+  hiragana: '<svg viewBox="0 0 100 100"><rect x="10" y="10" width="80" height="80" rx="18" fill="#fff"/><text x="50" y="72" text-anchor="middle" font-family="Yusei Magic, sans-serif" font-size="56" fill="#7A4FC4">あ</text></svg>',
   oto: '<svg viewBox="0 0 100 100"><g fill="#fff"><rect x="8" y="30" width="18" height="60" rx="4"/><rect x="29" y="30" width="18" height="60" rx="4"/><rect x="50" y="30" width="18" height="60" rx="4"/><rect x="71" y="30" width="18" height="60" rx="4"/></g><g fill="#5C1B3D"><rect x="21" y="30" width="12" height="34" rx="3"/><rect x="42" y="30" width="12" height="34" rx="3"/><rect x="63" y="30" width="12" height="34" rx="3"/></g><path d="M70 6v18a6 6 0 1 1-4-5.6V6h14v6H70Z" fill="#FFE8A3"/></svg>',
   norimono: '<svg viewBox="0 0 100 100"><path d="M12 62V48l10-18h40l14 18h12v14Z" fill="#fff"/><path d="M28 34h14v14H24Zm20 0h12l10 14H48Z" fill="#9FD3F0"/><circle cx="30" cy="66" r="11" fill="#1B3A4B"/><circle cx="72" cy="66" r="11" fill="#1B3A4B"/><circle cx="30" cy="66" r="4" fill="#fff"/><circle cx="72" cy="66" r="4" fill="#fff"/><path d="M8 84h84" stroke="#9FD3F0" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 8"/></svg>',
   tabemono: '<svg viewBox="0 0 100 100"><path d="M50 30c-20-10-38 4-36 26 2 24 20 38 36 30 16 8 34-6 36-30 2-22-16-36-36-26Z" fill="#FF6B6B"/><path d="M50 30c0-10 4-18 10-22" stroke="#6B3E1F" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M54 22c10-8 22-6 26 0-8 8-20 8-26 0Z" fill="#8CE99A"/><ellipse cx="34" cy="48" rx="6" ry="10" fill="#fff" opacity=".5"/></svg>',
-  kage: '<svg viewBox="0 0 100 100"><rect x="8" y="8" width="84" height="84" rx="18" fill="#FFF4D6"/><path d="M30 76c-4-20 2-34 10-40l-4-14 12 9c4-1 8-1 12 0l12-9-4 14c8 6 14 20 10 40Z" fill="#1E2433"/><text x="50" y="68" text-anchor="middle" font-family="Mochiy Pop One, sans-serif" font-size="22" fill="#FFF4D6">?</text></svg>',
+  kage: '<svg viewBox="0 0 100 100"><rect x="8" y="8" width="84" height="84" rx="18" fill="#FFF4D6"/><path d="M30 76c-4-20 2-34 10-40l-4-14 12 9c4-1 8-1 12 0l12-9-4 14c8 6 14 20 10 40Z" fill="#1E2433"/><text x="50" y="68" text-anchor="middle" font-family="Yusei Magic, sans-serif" font-size="22" fill="#FFF4D6">?</text></svg>',
   kuraberu: '<svg viewBox="0 0 100 100"><circle cx="34" cy="56" r="26" fill="#fff"/><circle cx="78" cy="70" r="12" fill="#FFE08A"/><path d="M10 90h80" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>',
   karada: '<svg viewBox="0 0 100 100"><circle cx="50" cy="48" r="32" fill="#F7D0AE"/><path d="M18 44q2-30 32-30t32 30q-10-16-32-16T18 44Z" fill="#5A3A22"/><circle cx="40" cy="48" r="4" fill="#2B2B2B"/><circle cx="60" cy="48" r="4" fill="#2B2B2B"/><path d="M42 60q8 8 16 0" stroke="#C0392B" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="18" cy="52" r="6" fill="#F7D0AE"/><circle cx="82" cy="52" r="6" fill="#F7D0AE"/></svg>',
   pair: '<svg viewBox="0 0 100 100"><rect x="10" y="20" width="36" height="50" rx="8" fill="#fff" transform="rotate(-8 28 45)"/><rect x="54" y="26" width="36" height="50" rx="8" fill="#fff" transform="rotate(8 72 51)"/><circle cx="28" cy="44" r="9" fill="#FF8787"/><circle cx="72" cy="50" r="9" fill="#FF8787"/></svg>',
@@ -1188,7 +1242,7 @@ function traceMode(el, kind) {
   g.fillStyle = '#9C8F7D'; g.fillRect(0, 0, 8, 8); for (let i = 0; i < 18; i++) { g.fillStyle = Math.random() < .5 ? '#B5A892' : '#7E7262'; g.fillRect(rnd8(), rnd8(), 1.5, 1.5); }
   const sand = ctx.createPattern(grain, 'repeat');
   let pts = [], done = false, last = null;
-  const font = () => `900 ${Math.round(S * .74)}px "Zen Maru Gothic","Hiragino Maru Gothic ProN","Meiryo",sans-serif`;
+  const font = () => `600 ${Math.round(S * .74)}px "Klee One","Zen Maru Gothic","Hiragino Maru Gothic ProN","Meiryo",sans-serif`;
   function board(c, fill) {
     c.clearRect(0, 0, S, S);
     c.fillStyle = kind === 'kana' ? '#F3C9D4' : '#BFDCC6'; roundRect(c, 0, 0, S, S, S * .06); c.fill();
@@ -1334,10 +1388,12 @@ function bindSound() {
     if (soundOn) { actx(); say('おと あり'); } else { try { speechSynthesis.cancel(); } catch (e) {} }
   };
 }
+// ロゴ: 1もじずつ いろと かたむきを かえた クレヨンの もじ
+const LOGO = [...'あそんでまなぼ'].map((c, i) => `<span style="--r:${[-6, 4, -3, 5, -4, 3, -5][i]}deg;color:${['#E5404A', '#2F6FE4', '#2FA35A', '#F5841F', '#8A4FD6', '#E5404A', '#2F6FE4'][i]}">${c}</span>`).join('');
 const JUKEN_URL = 'https://kfukuzumi1119-debug.github.io/kids-asobi/juken/';
 function renderChooser() {
   const L = window.AGE_LINKS;
-  app.innerHTML = topBar('<h1>あそんでまなぼ</h1>' + recPill()) + `
+  app.innerHTML = topBar(`<h1 class="logo">${LOGO}</h1>` + recPill()) + `
     <div class="hello"><p>なんさいかな？ えらぶと、その としに あった あそびと むずかしさに なります。</p></div>
     <nav class="ages">${[2, 3, 4].map(a => { const c = AGES[a], inner = `<b>${a}<small>さい</small></b><span>${c.pick}</span>`;
       return L ? `<a class="age" href="${L[a]}" style="--ac:${c.color}">${inner}</a>` : `<button class="age" type="button" data-age="${a}" style="--ac:${c.color}">${inner}</button>`; }).join('')}</nav>
@@ -1352,7 +1408,7 @@ function renderHome() {
   const agePill = L ? `<a class="pill agepill" href="${L.home}" style="--ac:${c.color}">${c.label}<small>かえる</small></a>`
     : `<button class="pill agepill" type="button" id="ageBtn" style="--ac:${c.color}">${c.label}<small>かえる</small></button>`;
   const others = L ? `<br>ほかの年齢：${[2, 3, 4].filter(a => a !== age).map(a => `<a href="${L[a]}" style="color:var(--c-katachi)">${AGES[a].label}むけ</a>`).join('・')}` : '';
-  app.innerHTML = topBar(`<h1>あそんでまなぼ</h1>${agePill}${recPill()}`) + `
+  app.innerHTML = topBar(`<h1 class="logo">${LOGO}</h1>${agePill}${recPill()}`) + `
     <div class="hello"><p>${c.lead}せいかいすると ${T().star}が たまります。</p></div>
     ${modeSelector()}
     ${tileGroups(c.pages)}

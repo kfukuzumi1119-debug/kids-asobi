@@ -19,15 +19,15 @@
 <style>[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700&display=swap">
 <style>
 /* レイアウト: 方眼のプリント用紙に問題を1問ずつ。答えると赤ペンの○×がつく。ホームは分野カードの一覧 */
 :root{
   --bg:#EEF2EF; --paper:#FFFFFF; --grid:#E4EBE7; --ink:#1D2B26; --muted:#5C6C65; --line:#D0DBD5;
   --accent:#1F7A5A; --accentbg:#E1F1E9; --red:#D3332A; --fill:#2C8F6A;
   --shadow:0 4px 0 rgba(29,43,38,.12);
-  --display:"Mochiy Pop One","Zen Maru Gothic","Hiragino Maru Gothic ProN","Meiryo",sans-serif;
-  --body:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Meiryo",sans-serif;
+  --display:"Klee One","Zen Maru Gothic","Hiragino Maru Gothic ProN","Meiryo",sans-serif;
+  --body:"BIZ UDPGothic","Zen Maru Gothic","Hiragino Maru Gothic ProN","Meiryo",sans-serif;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
   --bg:#111916; --paper:#1A2520; --grid:#22302A; --ink:#E9F2EE; --muted:#9DB0A8; --line:#30413A;
@@ -172,6 +172,30 @@ table.rec tbody th i{display:inline-block;width:10px;height:10px;border-radius:5
 .hist em{font-style:normal;color:var(--red);font-family:var(--display)}
 .hist .om{grid-column:1/-1;color:var(--red);letter-spacing:2px;font-size:14px}
 @media (max-width:520px){ .stats{grid-template-columns:repeat(2,minmax(0,1fr))} }
+
+/* ---------- みためを つくりなおし（2026-10）: こくばんと きょうかしょたいの プリント教材 ----------
+   レイアウト: こくばん いろの ヘッダー（きの わく）→ ほうがんの プリント → したに サイトの フッター */
+:root{--board:#2E5A45;--boardInk:#F3F1E7;--frame:#B98A55;--foot:#22302A;--footInk:#E3EAE5;--shadow:none}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --board:#21402F; --foot:#0C1210; } }
+:root[data-theme="dark"]{ --board:#21402F; --foot:#0C1210; }
+body{overflow-x:clip}
+.app>.top{margin-inline:calc(50% - 50vw);margin-top:-16px;padding:16px max(16px,calc(50vw - 434px)) 16px;background:var(--board);color:var(--boardInk);border-bottom:7px solid var(--frame);box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)}
+.top h1{color:inherit!important;font-weight:600;letter-spacing:.06em}
+.top h1 small{color:color-mix(in srgb,var(--boardInk) 75%,transparent);font-family:var(--body)}
+.back,.pill{border-radius:8px;box-shadow:none;background:transparent;color:var(--boardInk);border:2px solid color-mix(in srgb,var(--boardInk) 55%,transparent)}
+.qtext,.sec b,.score,.fb .res,.recbox h2,.prompt-text{font-weight:600}
+.sec{border-radius:10px;box-shadow:none;border:2px solid var(--line)}
+.sec:active{transform:none;box-shadow:none;background:var(--accentbg)}
+.sec .ic{border-radius:50%;font-family:var(--display);font-weight:600}
+.sheet,.choice,.recbox,.stats div{box-shadow:none}
+.choice{border-radius:12px;border-width:2px}
+.sheet{border-radius:6px}
+.go{border-radius:8px;box-shadow:none}
+.qno{border-radius:4px}
+.app>.site-foot{margin-inline:calc(50% - 50vw);margin-bottom:-48px;margin-top:14px;border:none;border-top:7px solid var(--frame);border-radius:0;background:var(--foot);color:var(--footInk);padding:28px max(16px,calc(50vw - 434px)) 34px}
+.app>.site-foot h2{color:#fff;font-family:var(--display);font-weight:600}
+.app>.site-foot a{color:#F4D27A}
+.app>.site-foot::after{content:"© 2026 おうちじゅけんドリル　｜　小学校受験ペーパー対策の無料問題　｜　記録はこの端末にだけ保存されます";display:block;margin-top:18px;padding-top:12px;border-top:1px solid rgba(255,255,255,.18);font-size:12px;opacity:.7}
 
 @media (max-width:520px){ .choices{gap:8px} .choice{min-height:90px;border-radius:14px} }
 @media (prefers-reduced-motion:reduce){ *{animation-duration:.01ms!important;transition:none!important} .timer i{animation-duration:var(--t)!important} }
@@ -650,13 +674,13 @@ function renderHome() {
   app.innerHTML = topBar('<h1><small>小学校受験 ペーパー対策</small>おうちじゅけんドリル</h1>' + recPill()) + `
     <p class="lead">小学校入試のペーパーテストによく出る<b>7つの分野</b>を、1回10問で練習できます。問題は毎回ちがう組み合わせで作られ、先生のように<b>声で読み上げ</b>ます。答えると赤ペンで○×がつき、まちがえたときは考え方が出ます。年中〜年長（4〜6さい）向け。</p>
     <nav class="secs">${ORDER.map(id => card(id, SECTIONS[id])).join('')}${card('mix', { t: 'ミックス', k: '総合', d: '7つの ぶんやから まぜて 10もん', c: '#1F7A5A', ic: '全' })}</nav>
-    <section class="parents"><h2>おうちの方へ</h2><ul>
+    <footer class="parents site-foot"><h2>おうちの方へ</h2><ul>
       <li>実際の入試では、先生が問題を1回だけ読み上げます。慣れてきたら「もういちど きく」を使わずに挑戦してみてください。</li>
       <li>記憶の問題は、絵を7秒だけ見せてから質問します。お話の記憶は読み上げを聞いてから答えます。</li>
       <li>正解数より「どう考えたか」を聞いてあげることが力になります。各分野のページに声かけのヒントがあります。</li>
       <li>記録（最高点）はこの端末のブラウザにだけ保存されます。</li>
       <li>2〜4さいの小さいお子さん向けには <a href="https://kfukuzumi1119-debug.github.io/kids-asobi/">あそんでまなぼ</a> もあります。</li>
-    </ul></section>`;
+    </ul></footer>`;
   bindSound();
 }
 function startSection(id) {
