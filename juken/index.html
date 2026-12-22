@@ -201,10 +201,16 @@ body{overflow-x:clip}
 @media (prefers-reduced-motion:reduce){ *{animation-duration:.01ms!important;transition:none!important} .timer i{animation-duration:var(--t)!important} }
 </style>
 
+<style>
+/* 全ツール共通のフッター */
+.hibi-foot{background:var(--foot);color:var(--footInk);text-align:center;font-size:12px;line-height:2.2;padding:12px 16px 20px}
+.hibi-foot a{color:inherit}
+</style>
 </head>
 <body>
 <noscript><h1>おうちじゅけんドリル</h1><p>小学校受験のペーパー対策（数量・図形・推理・位置・記憶・言語・常識）の無料問題です。JavaScript をオンにすると使えます。</p></noscript>
 <div class="app" id="app"></div>
+<footer class="hibi-foot"><a href="https://hibitool.com/">日々のツール（hibitool.com）</a> ・ <a href="https://hibitool.com/yomimono/">読み物</a> ・ <a href="https://hibitool.com/about.html">運営者情報</a> ・ <a href="https://hibitool.com/contact.html">お問い合わせ</a> ・ <a href="https://hibitool.com/privacy.html">プライバシーポリシー</a></footer>
 
 <script>
 const $ = (s, r = document) => r.querySelector(s);
